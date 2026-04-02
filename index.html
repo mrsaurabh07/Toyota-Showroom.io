@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toyota India | Start Your Impossible</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <style>
+    :root {
+      --red: #EB0A1E;
+      --red-dark: #b5000f;
+      --black: #0D0D0D;
+      --dark: #161616;
+      --mid: #242424;
+      --gray: #6B6B6B;
+      --light-gray: #B0B0B0;
+      --off-white: #F5F5F5;
+      --white: #FFFFFF;
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Barlow', sans-serif; background: var(--white); color: var(--black); overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-thumb { background: var(--red); }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      height: 64px;
+      display: flex; align-items: center;
+      padding: 0 clamp(16px,4vw,48px);
+      gap: 24px;
+    }
+    .nav-logo img { height: 36px; display: block; }
+    .nav-logo-fallback {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800; font-size: 26px; letter-spacing: 2px;
+      color: var(--red); text-decoration: none;
+    }
+    .nav-menu { display: flex; align-items: center; gap: 2px; margin: 0 auto; list-style: none; }
+    .nav-menu li { position: relative; }
+    .nav-menu a, .nav-menu button {
+      font-family: 'Barlow', sans-serif; font-size: 14px; font-weight: 500;
+      color: var(--black); background: none; border: none;
+      padding: 8px 14px; cursor: pointer;
+      text-decoration: none; display: flex; align-items: center; gap: 5px;
+      transition: color 0.2s; white-space: nowrap;
+    }
+    .nav-menu a:hover, .nav-menu button:hover { color: var(--red); }
+    .nav-menu .chevron { font-size: 10px; transition: transform 0.25s; }
+    .dropdown-wrap { position: relative; }
+    .dropdown-wrap:hover .chevron { transform: rotate(180deg); }
+    .dropdown-menu {
+      position: absolute; top: calc(100% + 4px); left: 0;
+      background: var(--white);
+      border: 1px solid rgba(0,0,0,0.08);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+      min-width: 220px; list-style: none;
+      opacity: 0; pointer-events: none; transform: translateY(-8px);
+      transition: opacity 0.2s, transform 0.2s; z-index: 100;
+    }
+    .dropdown-wrap:hover .dropdown-menu { opacity: 1; pointer-events: all; transform: translateY(0); }
+    .dropdown-menu li a {
+      font-size: 13px; padding: 10px 18px;
+      border-bottom: 1px solid rgba(0,0,0,0.04);
+      display: block;
+    }
+    .dropdown-menu li:last-child a { border-bottom: none; }
+    .nav-contact { margin-left: auto; color: var(--gray); font-size: 13px; white-space: nowrap; display: flex; align-items: center; gap: 8px; }
+    .nav-contact i { color: var(--red); }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: 4px; margin-left: auto;
+    }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--black); transition: all 0.3s; }
+    .mobile-nav {
+      display: none; position: fixed; inset: 0; top: 64px;
+      background: var(--white); z-index: 800;
+      padding: 24px; overflow-y: auto;
+    }
+    .mobile-nav.open { display: block; }
+    .mobile-nav a {
+      display: block; padding: 14px 0;
+      border-bottom: 1px solid var(--off-white);
+      font-size: 16px; font-weight: 500;
+      color: var(--black); text-decoration: none;
+    }
+    .mobile-nav a:hover { color: var(--red); }
+
+    /* ── HERO SLIDER ── */
+    .hero { position: relative; height: 100vh; min-height: 560px; overflow: hidden; margin-top: 64px; }
+    .hero-slides { display: flex; height: 100%; transition: transform 0.7s cubic-bezier(0.77,0,0.18,1); }
+    .hero-slide {
+      min-width: 100%; height: 100%; position: relative; flex-shrink: 0;
+      background: var(--dark);
+    }
+    .hero-slide img { width: 100%; height: 100%; object-fit: cover; opacity: 0.75; }
+    .hero-slide-fallback {
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, #1a1a1a 0%, #2a0005 100%);
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, rgba(0,0,0,0.7) 40%, rgba(0,0,0,0.1) 100%);
+    }
+    .hero-content {
+      position: absolute; top: 50%; left: clamp(24px,8vw,120px);
+      transform: translateY(-50%);
+      animation: heroIn 0.8s ease both;
+    }
+    .hero-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px; letter-spacing: 5px; color: var(--red);
+      text-transform: uppercase; margin-bottom: 12px;
+    }
+    .hero-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(48px, 8vw, 96px); font-weight: 800;
+      color: var(--white); line-height: 0.95;
+      text-transform: uppercase; margin-bottom: 24px;
+    }
+    .hero-title em { color: var(--red); font-style: normal; }
+    .hero-sub { font-size: 16px; color: rgba(255,255,255,0.75); margin-bottom: 36px; max-width: 420px; }
+    .btn-red {
+      display: inline-block; padding: 14px 36px;
+      background: var(--red); color: var(--white);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 14px; letter-spacing: 2px; font-weight: 600;
+      text-transform: uppercase; text-decoration: none; border: none; cursor: pointer;
+      transition: background 0.25s, transform 0.2s;
+    }
+    .btn-red:hover { background: var(--red-dark); transform: translateY(-2px); }
+    .btn-outline {
+      display: inline-block; padding: 13px 36px;
+      border: 2px solid var(--red); color: var(--red);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 14px; letter-spacing: 2px; font-weight: 600;
+      text-transform: uppercase; text-decoration: none;
+      transition: all 0.25s; cursor: pointer; background: none;
+    }
+    .btn-outline:hover { background: var(--red); color: var(--white); }
+    .hero-controls {
+      position: absolute; bottom: 32px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; align-items: center; gap: 12px; z-index: 2;
+    }
+    .hero-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: rgba(255,255,255,0.4);
+      cursor: pointer; transition: all 0.3s;
+    }
+    .hero-dot.active { background: var(--red); width: 28px; border-radius: 4px; }
+    .hero-arrow {
+      position: absolute; top: 50%; z-index: 2;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+      color: var(--white); width: 48px; height: 48px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 18px;
+      transition: background 0.2s;
+      backdrop-filter: blur(4px);
+    }
+    .hero-arrow:hover { background: var(--red); border-color: var(--red); }
+    .hero-arrow.prev { left: 24px; }
+    .hero-arrow.next { right: 24px; }
+
+    /* ── QUICK LINKS ── */
+    .quick-links {
+      background: var(--white);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      padding: 0;
+    }
+    .quick-links-inner {
+      display: flex; overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .quick-links-inner::-webkit-scrollbar { display: none; }
+    .quick-link {
+      flex: 1; min-width: 120px;
+      display: flex; flex-direction: column; align-items: center;
+      padding: 24px 16px; gap: 10px;
+      border-right: 1px solid rgba(0,0,0,0.06);
+      text-decoration: none; color: var(--black);
+      transition: background 0.2s, color 0.2s;
+      cursor: pointer;
+    }
+    .quick-link:last-child { border-right: none; }
+    .quick-link:hover { background: var(--red); color: var(--white); }
+    .quick-link i { font-size: 22px; color: var(--red); transition: color 0.2s; }
+    .quick-link:hover i { color: var(--white); }
+    .quick-link span { font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; text-align: center; }
+
+    /* ── BANNER ── */
+    .banner { position: relative; }
+    .banner img { width: 100%; display: block; max-height: 480px; object-fit: cover; }
+    .banner-fallback { background: linear-gradient(135deg,#111 0%,#2a0005 100%); height: 320px; }
+
+    /* ── SECTION ── */
+    .section { padding: clamp(48px,8vw,100px) clamp(16px,5vw,64px); }
+    .section-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px; letter-spacing: 5px; color: var(--red);
+      text-transform: uppercase; margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(32px,5vw,56px); font-weight: 800;
+      text-transform: uppercase; line-height: 1;
+      margin-bottom: 16px;
+    }
+    .section-sub { font-size: 15px; color: var(--gray); max-width: 560px; margin-bottom: 48px; line-height: 1.7; }
+
+    /* ── CAR GRID ── */
+    .car-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 2px;
+    }
+    .car-card {
+      background: var(--off-white);
+      display: flex; flex-direction: column;
+      align-items: center; padding: 28px 16px 20px;
+      transition: background 0.25s, transform 0.25s;
+      cursor: pointer; text-decoration: none; color: var(--black);
+      position: relative; overflow: hidden;
+    }
+    .car-card::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+      background: var(--red); transform: scaleX(0); transition: transform 0.3s;
+    }
+    .car-card:hover { background: var(--white); transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.1); }
+    .car-card:hover::after { transform: scaleX(1); }
+    .car-card img {
+      width: 100%; max-width: 180px; aspect-ratio: 16/9;
+      object-fit: contain; margin-bottom: 16px; transition: transform 0.3s;
+    }
+    .car-card:hover img { transform: scale(1.05); }
+    .car-card h5 { font-family: 'Barlow Condensed', sans-serif; font-size: 16px; font-weight: 700; text-align: center; margin-bottom: 4px; }
+    .car-card .price { font-size: 12px; color: var(--gray); font-weight: 500; text-align: center; }
+    .car-card .explore {
+      margin-top: 14px; font-size: 11px; letter-spacing: 2px; font-weight: 600;
+      color: var(--red); text-transform: uppercase;
+      display: flex; align-items: center; gap: 4px;
+      opacity: 0; transform: translateY(4px); transition: all 0.3s;
+    }
+    .car-card:hover .explore { opacity: 1; transform: translateY(0); }
+
+    /* ── AWESOME SLIDER ── */
+    .awesome-section { background: var(--off-white); }
+    .awesome-track-wrap { overflow: hidden; margin: 0 -20px; padding: 0 20px; }
+    .awesome-track { display: flex; gap: 20px; transition: transform 0.5s cubic-bezier(0.77,0,0.18,1); padding: 4px 0; }
+    .awesome-card {
+      min-width: calc(25% - 15px); background: var(--white);
+      border: 1px solid rgba(0,0,0,0.06);
+      display: flex; flex-direction: column; align-items: center;
+      padding: 32px 20px; text-align: center;
+      transition: box-shadow 0.25s, transform 0.25s;
+      cursor: pointer;
+    }
+    .awesome-card:hover { box-shadow: 0 12px 32px rgba(235,10,30,0.12); transform: translateY(-4px); }
+    .awesome-card img { height: 80px; object-fit: contain; margin-bottom: 20px; }
+    .awesome-card .img-placeholder-sm {
+      width: 80px; height: 80px;
+      background: var(--off-white); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px; color: var(--red); font-size: 28px;
+    }
+    .awesome-card h5 { font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 16px; }
+    .slider-nav { display: flex; gap: 12px; align-items: center; justify-content: center; margin-top: 36px; }
+    .slider-btn {
+      width: 40px; height: 40px; border: 2px solid var(--red);
+      background: none; color: var(--red); cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; transition: all 0.2s;
+    }
+    .slider-btn:hover { background: var(--red); color: var(--white); }
+
+    /* ── MORE FROM TOYOTA ── */
+    .more-section { background: var(--dark); }
+    .more-slider { position: relative; overflow: hidden; }
+    .more-slides { display: flex; transition: transform 0.6s ease; }
+    .more-slide { min-width: 100%; position: relative; }
+    .more-slide img { width: 100%; height: 480px; object-fit: cover; opacity: 0.7; }
+    .more-slide-fallback { width: 100%; height: 480px; background: #222; }
+    .more-slide-content {
+      position: absolute; bottom: 48px; left: clamp(24px,6vw,80px);
+      color: var(--white);
+    }
+    .more-slide-content h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(28px,4vw,48px); font-weight: 800;
+      text-transform: uppercase; margin-bottom: 8px;
+    }
+    .more-slide-content p { font-size: 15px; opacity: 0.8; margin-bottom: 20px; max-width: 480px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--black); color: var(--white);
+      padding: clamp(40px,6vw,80px) clamp(16px,5vw,64px) 0;
+    }
+    .footer-top-links {
+      display: flex; flex-wrap: wrap; gap: 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding-bottom: 24px; margin-bottom: 48px;
+    }
+    .footer-top-links a {
+      font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--light-gray); text-decoration: none;
+      padding: 4px 20px; border-right: 1px solid rgba(255,255,255,0.15);
+      transition: color 0.2s;
+    }
+    .footer-top-links a:first-child { padding-left: 0; }
+    .footer-top-links a:last-child { border-right: none; }
+    .footer-top-links a:hover { color: var(--red); }
+    .footer-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap: 40px; margin-bottom: 48px; }
+    .footer-col h6 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 14px; letter-spacing: 3px; font-weight: 700;
+      text-transform: uppercase; color: var(--white); margin-bottom: 20px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a {
+      font-size: 13px; color: var(--light-gray);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--red); }
+    .footer-social { display: flex; gap: 16px; margin-bottom: 24px; }
+    .footer-social a {
+      width: 36px; height: 36px; border: 1px solid rgba(255,255,255,0.15);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--light-gray); font-size: 14px; text-decoration: none;
+      transition: all 0.2s;
+    }
+    .footer-social a:hover { background: var(--red); border-color: var(--red); color: var(--white); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 24px 0;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .footer-copy { font-size: 12px; color: var(--gray); }
+
+    /* ANIMATIONS */
+    @keyframes heroIn { from { opacity:0; transform: translateY(-50%) translateX(-20px); } to { opacity:1; transform: translateY(-50%) translateX(0); } }
+    .reveal { opacity:0; transform:translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .nav-menu, .nav-contact { display: none; }
+      .hamburger { display: flex; }
+      .awesome-card { min-width: calc(50% - 10px); }
+    }
+    @media (max-width: 600px) {
+      .awesome-card { min-width: calc(100% - 0px); }
+      .quick-link span { font-size: 10px; }
+      .car-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-arrow { display: none; }
+      .footer-top-links a { padding: 4px 10px; font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="index.html">
+    <img src="img/main1.png" alt="Toyota" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+    <span class="nav-logo-fallback" style="display:none;">TOYOTA</span>
+  </a>
+  <ul class="nav-menu">
+    <li class="dropdown-wrap">
+      <button>Products <i class="fa-solid fa-chevron-down chevron"></i></button>
+      <ul class="dropdown-menu">
+        <li><a href="product.html">All Models</a></li>
+        <li><a href="product.html">SUVs & Crossovers</a></li>
+        <li><a href="product.html">Sedans & Hatchbacks</a></li>
+        <li><a href="product.html">MPVs</a></li>
+        <li><a href="product.html">Hybrid Vehicles</a></li>
+      </ul>
+    </li>
+    <li><a href="#">Virtual Showroom</a></li>
+    <li class="dropdown-wrap">
+      <button>Service <i class="fa-solid fa-chevron-down chevron"></i></button>
+      <ul class="dropdown-menu">
+        <li><a href="#">Service</a></li>
+        <li><a href="#">Safety Recall</a></li>
+      </ul>
+    </li>
+    <li><a href="#">T-Care</a></li>
+    <li><a href="#">Used Cars</a></li>
+    <li><a href="#">Mobility</a></li>
+    <li class="dropdown-wrap">
+      <button>Buy Online <i class="fa-solid fa-chevron-down chevron"></i></button>
+      <ul class="dropdown-menu">
+        <li><a href="#">TWEB (Bangalore Only)</a></li>
+        <li><a href="#">Buy Accessories Online</a></li>
+      </ul>
+    </li>
+    <li class="dropdown-wrap">
+      <button>Toyota In India <i class="fa-solid fa-chevron-down chevron"></i></button>
+      <ul class="dropdown-menu">
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="#">Happier Paths Together</a></li>
+        <li><a href="#">Environment</a></li>
+        <li><a href="#">Social Contribution</a></li>
+        <li><a href="#">Toyota Finance</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Become A Dealer</a></li>
+      </ul>
+    </li>
+  </ul>
+  <div class="nav-contact">
+    <i class="fa-solid fa-phone"></i>
+    <span>1800-425-0001</span>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="index.html">Home</a>
+  <a href="product.html">Products</a>
+  <a href="#">Virtual Showroom</a>
+  <a href="#">Service</a>
+  <a href="#">T-Care</a>
+  <a href="#">Used Cars</a>
+  <a href="#">Mobility</a>
+  <a href="#">Buy Online</a>
+  <a href="about.html">About Us</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-slides" id="heroSlides">
+    <div class="hero-slide">
+      <img src="img/s1.jpg" alt="Toyota" onerror="this.style.display='none'">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="hero-label">New Arrival 2025</p>
+        <h1 class="hero-title">Start Your<br><em>Impossible</em></h1>
+        <p class="hero-sub">Experience the thrill of driving redefined. Performance meets purpose.</p>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;">
+          <a href="product.html" class="btn-red">Explore Models</a>
+          <a href="#" class="btn-outline" style="border-color:rgba(255,255,255,0.5);color:#fff;">Book Test Drive</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-slide">
+      <img src="img/s2.jpg" alt="Toyota SUV" onerror="this.style.display='none'">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="hero-label">Built For Adventure</p>
+        <h1 class="hero-title">Go Where<br><em>Others Can't</em></h1>
+        <p class="hero-sub">Legendary off-road capability with unmatched urban sophistication.</p>
+        <a href="product.html" class="btn-red">Discover SUVs</a>
+      </div>
+    </div>
+    <div class="hero-slide">
+      <img src="img/s3.jpg" alt="Toyota Hybrid" onerror="this.style.display='none'">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="hero-label">Hybrid Technology</p>
+        <h1 class="hero-title">Drive The<br><em>Future</em></h1>
+        <p class="hero-sub">Pioneer hybrid technology for a cleaner, greener tomorrow.</p>
+        <a href="#" class="btn-red">Learn More</a>
+      </div>
+    </div>
+    <div class="hero-slide">
+      <img src="img/s4.jpg" alt="Toyota" onerror="this.style.display='none'">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="hero-label">Family First</p>
+        <h1 class="hero-title">Every<br><em>Journey</em> Matters</h1>
+        <p class="hero-sub">Spacious, safe, and reliable for every family adventure.</p>
+        <a href="product.html" class="btn-red">View Range</a>
+      </div>
+    </div>
+    <div class="hero-slide">
+      <img src="img/s5.jpg" alt="Toyota" onerror="this.style.display='none'">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="hero-label">Innovation</p>
+        <h1 class="hero-title">Quality<br><em>You Can Trust</em></h1>
+        <p class="hero-sub">Over a million Indians trust Toyota. Join the family.</p>
+        <a href="about.html" class="btn-red">Our Story</a>
+      </div>
+    </div>
+  </div>
+  <button class="hero-arrow prev" id="heroPrev"><i class="fa-solid fa-chevron-left"></i></button>
+  <button class="hero-arrow next" id="heroNext"><i class="fa-solid fa-chevron-right"></i></button>
+  <div class="hero-controls" id="heroDots"></div>
+</section>
+
+<!-- QUICK LINKS -->
+<div class="quick-links reveal">
+  <div class="quick-links-inner">
+    <a class="quick-link" href="#">
+      <i class="fa-solid fa-location-dot"></i>
+      <span>Find A Dealer</span>
+    </a>
+    <a class="quick-link" href="#">
+      <i class="fa-solid fa-car-side"></i>
+      <span>Test Drive</span>
+    </a>
+    <a class="quick-link" href="#">
+      <i class="fa-solid fa-tag"></i>
+      <span>Price List</span>
+    </a>
+    <a class="quick-link" href="#">
+      <i class="fa-solid fa-book"></i>
+      <span>E-Book</span>
+    </a>
+    <a class="quick-link" href="#">
+      <i class="fa-solid fa-file-pdf"></i>
+      <span>Brochure</span>
+    </a>
+    <a class="quick-link" href="#">
+      <i class="fa-solid fa-right-left"></i>
+      <span>Exchange Car</span>
+    </a>
+  </div>
+</div>
+
+<!-- BANNER -->
+<div class="banner reveal">
+  <img src="img/m1.jpg" alt="Toyota" onerror="this.classList.add('banner-fallback');this.style.display='none'">
+</div>
+
+<!-- CAR RANGE -->
+<section class="section reveal">
+  <div style="text-align:center;margin-bottom:48px;">
+    <p class="section-label">Our Lineup</p>
+    <h2 class="section-title">Discover The Toyota Range</h2>
+    <p class="section-sub" style="margin:0 auto;">From compact hatchbacks to luxury SUVs — find the perfect Toyota for every lifestyle.</p>
+  </div>
+  <div class="car-grid">
+    <a class="car-card" href="product.html">
+      <img src="img/c11.jpeg" alt="Glanza" onerror="this.style.opacity='0'">
+      <h5>Glanza</h5>
+      <span class="price">From ₹6.90 Lakh</span>
+      <span class="explore">Explore <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+    <a class="car-card" href="product.html">
+      <img src="img/c2.jpeg" alt="Urban Cruiser Taisor" onerror="this.style.opacity='0'">
+      <h5>Urban Cruiser Taisor</h5>
+      <span class="price">From ₹7.74 Lakh</span>
+      <span class="explore">Explore <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+    <a class="car-card" href="product.html">
+      <img src="img/c33.png" alt="Rumion" onerror="this.style.opacity='0'">
+      <h5>Rumion</h5>
+      <span class="price">From ₹10.54 Lakh</span>
+      <span class="explore">Explore <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+    <a class="car-card" href="product.html">
+      <img src="img/c2.jpeg" alt="Urban Cruiser Hyryder" onerror="this.style.opacity='0'">
+      <h5>Urban Cruiser Hyryder</h5>
+      <span class="price">From ₹11.34 Lakh</span>
+      <span class="explore">Explore <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+    <a class="car-card" href="product.html">
+      <img src="img/c55.png" alt="Innova Crysta" onerror="this.style.opacity='0'">
+      <h5>Innova Crysta</h5>
+      <span class="price">From ₹19.99 Lakh</span>
+      <span class="explore">Explore <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+    <a class="car-card" href="product.html">
+      <img src="img/c7.jpeg" alt="Innova HyCross" onerror="this.style.opacity='0'">
+      <h5>Innova HyCross</h5>
+      <span class="price">From ₹19.09 Lakh</span>
+      <span class="explore">Explore <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+    <a class="car-card" href="product.html">
+      <img src="img/c6.jpeg" alt="Hilux" onerror="this.style.opacity='0'">
+      <h5>Hilux</h5>
+      <span class="price">From ₹30.40 Lakh</span>
+      <span class="explore">Explore <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+    <a class="car-card" href="product.html">
+      <img src="img/c7.jpeg" alt="Fortuner" onerror="this.style.opacity='0'">
+      <h5>Fortuner</h5>
+      <span class="price">On Request</span>
+      <span class="explore">Explore <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+    <a class="car-card" href="product.html">
+      <img src="img/c88.png" alt="Fortuner Legender" onerror="this.style.opacity='0'">
+      <h5>Fortuner Legender</h5>
+      <span class="price">From ₹44.11 Lakh</span>
+      <span class="explore">Explore <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+    <a class="car-card" href="product.html">
+      <img src="img/c9.jpeg" alt="Camry" onerror="this.style.opacity='0'">
+      <h5>Camry</h5>
+      <span class="price">From ₹48.50 Lakh</span>
+      <span class="explore">Explore <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+    <a class="car-card" href="product.html">
+      <img src="img/c100.png" alt="Vellfire" onerror="this.style.opacity='0'">
+      <h5>Vellfire</h5>
+      <span class="price">From ₹1.22 Cr</span>
+      <span class="explore">Explore <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+    <a class="car-card" href="product.html">
+      <img src="img/c2.jpeg" alt="Land Cruiser 300" onerror="this.style.opacity='0'">
+      <h5>Land Cruiser 300</h5>
+      <span class="price">From ₹2.30 Cr</span>
+      <span class="explore">Explore <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+  </div>
+  <div style="text-align:center;margin-top:40px;">
+    <a href="product.html" class="btn-red">View All Models</a>
+  </div>
+</section>
+
+<!-- WHAT'S AWESOME -->
+<section class="section awesome-section reveal">
+  <div style="text-align:center;margin-bottom:48px;">
+    <p class="section-label">Services & Features</p>
+    <h2 class="section-title">What's Awesome</h2>
+  </div>
+  <div class="awesome-track-wrap">
+    <div class="awesome-track" id="awesomeTrack">
+      <div class="awesome-card">
+        <img src="img/n1.webp" alt="TWeb" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="img-placeholder-sm" style="display:none;"><i class="fa-solid fa-globe"></i></div>
+        <h5>TWeb</h5>
+        <a href="#" class="btn-red" style="font-size:12px;padding:10px 24px;">Know More</a>
+      </div>
+      <div class="awesome-card">
+        <img src="img/n2.png" alt="TSecure" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="img-placeholder-sm" style="display:none;"><i class="fa-solid fa-shield-halved"></i></div>
+        <h5>TSecure</h5>
+        <a href="#" class="btn-red" style="font-size:12px;padding:10px 24px;">Know More</a>
+      </div>
+      <div class="awesome-card">
+        <img src="img/n3.jpg" alt="TGloss" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="img-placeholder-sm" style="display:none;"><i class="fa-solid fa-star"></i></div>
+        <h5>TGloss</h5>
+        <a href="#" class="btn-red" style="font-size:12px;padding:10px 24px;">Know More</a>
+      </div>
+      <div class="awesome-card">
+        <img src="img/n4.jpg" alt="Mobility Solutions" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="img-placeholder-sm" style="display:none;"><i class="fa-solid fa-route"></i></div>
+        <h5>Mobility Solutions</h5>
+        <a href="#" class="btn-red" style="font-size:12px;padding:10px 24px;">Know More</a>
+      </div>
+      <div class="awesome-card">
+        <img src="img/n5.jpg" alt="Toyota i-Connect" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="img-placeholder-sm" style="display:none;"><i class="fa-solid fa-wifi"></i></div>
+        <h5>Toyota i-Connect</h5>
+        <a href="#" class="btn-red" style="font-size:12px;padding:10px 24px;">Know More</a>
+      </div>
+      <div class="awesome-card">
+        <img src="img/n6.jpg" alt="TNGA" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="img-placeholder-sm" style="display:none;"><i class="fa-solid fa-cogs"></i></div>
+        <h5>TNGA Platform</h5>
+        <a href="#" class="btn-red" style="font-size:12px;padding:10px 24px;">Know More</a>
+      </div>
+      <div class="awesome-card">
+        <img src="img/n7.jpg" alt="Apply For Loan" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="img-placeholder-sm" style="display:none;"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+        <h5>Apply For Loan</h5>
+        <a href="#" class="btn-red" style="font-size:12px;padding:10px 24px;">Know More</a>
+      </div>
+      <div class="awesome-card">
+        <img src="img/n8.jpg" alt="Online Payment" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="img-placeholder-sm" style="display:none;"><i class="fa-solid fa-credit-card"></i></div>
+        <h5>Online Payment</h5>
+        <a href="#" class="btn-red" style="font-size:12px;padding:10px 24px;">Know More</a>
+      </div>
+    </div>
+  </div>
+  <div class="slider-nav">
+    <button class="slider-btn" id="awesomePrev"><i class="fa-solid fa-chevron-left"></i></button>
+    <button class="slider-btn" id="awesomeNext"><i class="fa-solid fa-chevron-right"></i></button>
+  </div>
+</section>
+
+<!-- MORE FROM TOYOTA -->
+<section class="section more-section reveal" style="padding:0;">
+  <div style="padding:clamp(40px,6vw,80px) clamp(16px,5vw,64px) 32px;">
+    <p class="section-label" style="color:var(--red);">Latest News</p>
+    <h2 class="section-title" style="color:var(--white);">More From Toyota</h2>
+  </div>
+  <div class="more-slider">
+    <div class="more-slides" id="moreSlides">
+      <div class="more-slide">
+        <img src="img/t1.jpg" alt="" onerror="this.classList.add('more-slide-fallback');this.style.display='none'">
+        <div class="more-slide-content">
+          <h3>The Road Ahead</h3>
+          <p>Discover how Toyota is shaping the future of mobility in India.</p>
+          <a href="#" class="btn-red">Read More</a>
+        </div>
+      </div>
+      <div class="more-slide">
+        <img src="img/t2.jpg" alt="" onerror="this.classList.add('more-slide-fallback');this.style.display='none'">
+        <div class="more-slide-content">
+          <h3>Sustainability Drive</h3>
+          <p>Our commitment to a greener India through hybrid technology.</p>
+          <a href="#" class="btn-red">Learn More</a>
+        </div>
+      </div>
+      <div class="more-slide">
+        <img src="img/t3.jpg" alt="" onerror="this.classList.add('more-slide-fallback');this.style.display='none'">
+        <div class="more-slide-content">
+          <h3>Award-Winning Safety</h3>
+          <p>Industry-leading safety features protecting what matters most.</p>
+          <a href="#" class="btn-red">Explore</a>
+        </div>
+      </div>
+      <div class="more-slide">
+        <img src="img/t4.jpg" alt="" onerror="this.classList.add('more-slide-fallback');this.style.display='none'">
+        <div class="more-slide-content">
+          <h3>Community Matters</h3>
+          <p>Toyota's social initiatives empowering communities across India.</p>
+          <a href="#" class="btn-red">Discover</a>
+        </div>
+      </div>
+    </div>
+    <button class="hero-arrow prev" id="morePrev" style="z-index:2;"><i class="fa-solid fa-chevron-left"></i></button>
+    <button class="hero-arrow next" id="moreNext" style="z-index:2;"><i class="fa-solid fa-chevron-right"></i></button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top-links">
+    <a href="#">Contact</a>
+    <a href="#">Search</a>
+    <a href="#">Announcements</a>
+    <a href="#">Legal Notice</a>
+    <a href="#">Help</a>
+    <a href="#">Site Map</a>
+  </div>
+  <div class="footer-cols">
+    <div class="footer-col">
+      <h6>Top Sections</h6>
+      <ul>
+        <li><a href="#">Price List</a></li>
+        <li><a href="#">E-Book</a></li>
+        <li><a href="#">Test Drive</a></li>
+        <li><a href="#">Brochure</a></li>
+        <li><a href="#">Exchange</a></li>
+        <li><a href="#">Find A Dealer</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h6>Quick Links</h6>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="#">Feedback/Queries</a></li>
+        <li><a href="#">Health & Safety</a></li>
+        <li><a href="#">Start Your Impossible</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h6>Media</h6>
+      <ul>
+        <li><a href="#">Press Releases</a></li>
+        <li><a href="#">Articles & Reviews</a></li>
+        <li><a href="#">Spokespersons</a></li>
+        <li><a href="#">Customer Stories</a></li>
+        <li><a href="#">Awards</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h6>Follow Toyota</h6>
+      <div class="footer-social">
+        <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+      <div style="margin-top:16px;">
+        <img src="img/ll1.png" alt="Toyota" height="48" onerror="this.style.display='none'">
+      </div>
+    </div>
+    <div class="footer-col">
+      <h6>Toyota</h6>
+      <p style="font-size:13px;color:var(--light-gray);line-height:1.7;margin-bottom:16px;">©2000–2025 Toyota Kirloskar Motors.<br>All Rights Reserved.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <img src="img/ll2.png" alt="" height="28" onerror="this.style.display='none'">
+        <img src="img/ll3.png" alt="" height="28" onerror="this.style.display='none'">
+        <img src="img/ll4.jpeg" alt="" height="28" onerror="this.style.display='none'">
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">Toyota Kirloskar Motor Pvt. Ltd. — India</p>
+    <p class="footer-copy"><a href="#" style="color:var(--gray);text-decoration:none;">Privacy Policy</a> · <a href="#" style="color:var(--gray);text-decoration:none;">Terms of Use</a></p>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobileNav');
+  hamburger.addEventListener('click', () => {
+    mobileNav.classList.toggle('open');
+    const spans = hamburger.querySelectorAll('span');
+    if (mobileNav.classList.contains('open')) {
+      spans[0].style.transform = 'translateY(7px) rotate(45deg)';
+      spans[1].style.opacity = '0';
+      spans[2].style.transform = 'translateY(-7px) rotate(-45deg)';
+    } else {
+      spans[0].style.transform = '';
+      spans[1].style.opacity = '';
+      spans[2].style.transform = '';
+    }
+  });
+
+  // Hero slider
+  const heroSlides = document.getElementById('heroSlides');
+  const heroDots = document.getElementById('heroDots');
+  let heroIdx = 0, heroTotal = 5;
+  for (let i = 0; i < heroTotal; i++) {
+    const d = document.createElement('div');
+    d.className = 'hero-dot' + (i === 0 ? ' active' : '');
+    d.onclick = () => goHero(i);
+    heroDots.appendChild(d);
+  }
+  function goHero(n) {
+    heroIdx = (n + heroTotal) % heroTotal;
+    heroSlides.style.transform = `translateX(-${heroIdx * 100}%)`;
+    document.querySelectorAll('.hero-dot').forEach((d, i) => d.classList.toggle('active', i === heroIdx));
+  }
+  document.getElementById('heroPrev').onclick = () => goHero(heroIdx - 1);
+  document.getElementById('heroNext').onclick = () => goHero(heroIdx + 1);
+  let heroTimer = setInterval(() => goHero(heroIdx + 1), 5000);
+  heroSlides.parentElement.addEventListener('mouseenter', () => clearInterval(heroTimer));
+  heroSlides.parentElement.addEventListener('mouseleave', () => { heroTimer = setInterval(() => goHero(heroIdx + 1), 5000); });
+
+  // Awesome slider
+  const awesomeTrack = document.getElementById('awesomeTrack');
+  let awesomeIdx = 0;
+  function getPerPage() { return window.innerWidth < 600 ? 1 : window.innerWidth < 900 ? 2 : 4; }
+  function slideAwesome(dir) {
+    const cards = awesomeTrack.children.length;
+    const perPage = getPerPage();
+    const max = cards - perPage;
+    awesomeIdx = Math.max(0, Math.min(awesomeIdx + dir, max));
+    const cardW = awesomeTrack.children[0].offsetWidth + 20;
+    awesomeTrack.style.transform = `translateX(-${awesomeIdx * cardW}px)`;
+  }
+  document.getElementById('awesomePrev').onclick = () => slideAwesome(-1);
+  document.getElementById('awesomeNext').onclick = () => slideAwesome(1);
+
+  // More slider
+  const moreSlides = document.getElementById('moreSlides');
+  let moreIdx = 0, moreTotal = 4;
+  document.getElementById('morePrev').onclick = () => { moreIdx = (moreIdx - 1 + moreTotal) % moreTotal; moreSlides.style.transform = `translateX(-${moreIdx * 100}%)`; };
+  document.getElementById('moreNext').onclick = () => { moreIdx = (moreIdx + 1) % moreTotal; moreSlides.style.transform = `translateX(-${moreIdx * 100}%)`; };
+  setInterval(() => { moreIdx = (moreIdx + 1) % moreTotal; moreSlides.style.transform = `translateX(-${moreIdx * 100}%)`; }, 4000);
+
+  // Reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(e => e.forEach(en => { if (en.isIntersecting) { en.target.classList.add('visible'); observer.unobserve(en.target); } }), { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>

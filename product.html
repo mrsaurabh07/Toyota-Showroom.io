@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Models | Toyota India</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <style>
+    :root {
+      --red: #EB0A1E;
+      --red-dark: #b5000f;
+      --black: #0D0D0D;
+      --dark: #161616;
+      --gray: #6B6B6B;
+      --light-gray: #B0B0B0;
+      --off-white: #F5F5F5;
+      --white: #FFFFFF;
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Barlow', sans-serif; background: var(--white); color: var(--black); overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-thumb { background: var(--red); }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+      background: rgba(255,255,255,0.96); backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      height: 64px; display: flex; align-items: center;
+      padding: 0 clamp(16px,4vw,48px); gap: 24px;
+    }
+    .nav-logo-fallback { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 26px; letter-spacing: 2px; color: var(--red); text-decoration: none; }
+    .nav-links { display: flex; gap: 2px; margin: 0 auto; }
+    .nav-links a, .nav-links .dropdown-wrap button { font-size: 14px; font-weight: 500; color: var(--black); background: none; border: none; padding: 8px 14px; text-decoration: none; cursor: pointer; display: flex; align-items: center; gap: 5px; transition: color 0.2s; white-space: nowrap; }
+    .nav-links a:hover, .nav-links .dropdown-wrap button:hover { color: var(--red); }
+    .dropdown-wrap { position: relative; }
+    .dropdown-menu { position: absolute; top: calc(100% + 4px); left: 0; background: var(--white); border: 1px solid rgba(0,0,0,0.08); box-shadow: 0 12px 32px rgba(0,0,0,0.12); min-width: 200px; list-style: none; opacity: 0; pointer-events: none; transform: translateY(-8px); transition: opacity 0.2s, transform 0.2s; z-index: 100; }
+    .dropdown-wrap:hover .dropdown-menu { opacity: 1; pointer-events: all; transform: translateY(0); }
+    .dropdown-wrap:hover .chevron { transform: rotate(180deg); }
+    .chevron { font-size: 10px; transition: transform 0.25s; }
+    .dropdown-menu li a { font-size: 13px; padding: 10px 18px; display: block; border-bottom: 1px solid rgba(0,0,0,0.04); color: var(--black); text-decoration: none; transition: color 0.2s; }
+    .dropdown-menu li a:hover { color: var(--red); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; margin-left: auto; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--black); transition: all 0.3s; }
+    .mobile-nav { display: none; position: fixed; inset: 0; top: 64px; background: var(--white); z-index: 800; padding: 24px; overflow-y: auto; }
+    .mobile-nav.open { display: block; }
+    .mobile-nav a { display: block; padding: 14px 0; border-bottom: 1px solid var(--off-white); font-size: 16px; font-weight: 500; color: var(--black); text-decoration: none; }
+    .mobile-nav a:hover { color: var(--red); }
+
+    /* PAGE HERO */
+    .page-hero {
+      background: var(--black); margin-top: 64px;
+      padding: clamp(48px,7vw,100px) clamp(16px,5vw,64px);
+      display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap;
+    }
+    .page-hero h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(40px,6vw,80px); font-weight: 800;
+      text-transform: uppercase; color: var(--white); line-height: 1;
+    }
+    .page-hero h1 em { color: var(--red); font-style: normal; display: block; }
+    .page-hero p { font-size: 15px; color: var(--light-gray); max-width: 440px; line-height: 1.7; }
+
+    /* FILTER BAR */
+    .filter-bar {
+      background: var(--off-white);
+      padding: 0 clamp(16px,5vw,64px);
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      display: flex; align-items: center; gap: 0; overflow-x: auto; scrollbar-width: none;
+    }
+    .filter-bar::-webkit-scrollbar { display: none; }
+    .filter-btn {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 14px; letter-spacing: 2px; font-weight: 600;
+      text-transform: uppercase; color: var(--gray);
+      padding: 16px 24px; background: none; border: none; border-bottom: 3px solid transparent;
+      cursor: pointer; white-space: nowrap; transition: all 0.2s;
+    }
+    .filter-btn:hover, .filter-btn.active { color: var(--red); border-bottom-color: var(--red); }
+
+    /* SEARCH BAR */
+    .search-section {
+      background: var(--white);
+      padding: 24px clamp(16px,5vw,64px);
+      display: flex; align-items: center; gap: 16px;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      flex-wrap: wrap;
+    }
+    .search-wrap {
+      position: relative; flex: 1; min-width: 220px;
+    }
+    .search-wrap i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--gray); font-size: 14px; }
+    .search-input {
+      width: 100%; padding: 12px 16px 12px 40px;
+      border: 1px solid rgba(0,0,0,0.12); background: var(--off-white);
+      font-family: 'Barlow', sans-serif; font-size: 14px; color: var(--black);
+      outline: none; transition: border-color 0.2s;
+    }
+    .search-input:focus { border-color: var(--red); }
+    .sort-select {
+      padding: 12px 16px; border: 1px solid rgba(0,0,0,0.12);
+      background: var(--off-white); font-family: 'Barlow', sans-serif;
+      font-size: 13px; color: var(--black); outline: none; cursor: pointer;
+    }
+
+    /* PRODUCT GRID */
+    .products-section { padding: clamp(32px,5vw,64px) clamp(16px,5vw,64px); }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .product-card {
+      background: var(--white);
+      border: 1px solid rgba(0,0,0,0.08);
+      display: flex; flex-direction: column;
+      overflow: hidden;
+      transition: box-shadow 0.3s, transform 0.3s;
+      cursor: pointer;
+      text-decoration: none; color: var(--black);
+    }
+    .product-card:hover { box-shadow: 0 16px 48px rgba(0,0,0,0.12); transform: translateY(-4px); }
+    .product-card-img {
+      background: var(--off-white);
+      aspect-ratio: 16/9; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .product-card-img img { width: 100%; height: 100%; object-fit: contain; padding: 12px; transition: transform 0.4s ease; }
+    .product-card:hover .product-card-img img { transform: scale(1.08); }
+    .product-badge {
+      position: absolute; top: 12px; left: 12px;
+      background: var(--red); color: var(--white);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px; letter-spacing: 2px; font-weight: 600;
+      padding: 4px 10px; text-transform: uppercase;
+    }
+    .product-card-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+    .product-card-body h4 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 22px; font-weight: 800; text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .product-type { font-size: 12px; color: var(--gray); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; }
+    .product-price { font-size: 15px; font-weight: 600; color: var(--black); margin-bottom: 16px; }
+    .product-price span { color: var(--red); }
+    .product-specs { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+    .spec-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--gray); }
+    .spec-item i { color: var(--red); font-size: 11px; }
+    .product-actions { display: flex; gap: 10px; margin-top: auto; }
+    .btn-sm {
+      flex: 1; padding: 10px 16px; text-align: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px; letter-spacing: 1px; font-weight: 600;
+      text-transform: uppercase; text-decoration: none; cursor: pointer; border: none;
+      transition: all 0.2s;
+    }
+    .btn-sm-red { background: var(--red); color: var(--white); }
+    .btn-sm-red:hover { background: var(--red-dark); }
+    .btn-sm-outline { border: 2px solid rgba(0,0,0,0.15); color: var(--black); background: none; }
+    .btn-sm-outline:hover { border-color: var(--red); color: var(--red); }
+
+    /* FEATURED CAR BANNER */
+    .featured-banner {
+      background: var(--black); position: relative;
+      padding: clamp(48px,6vw,80px) clamp(16px,5vw,64px);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+      margin: 0 clamp(16px,5vw,64px) 40px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .featured-banner::before {
+      content: 'FEATURED';
+      position: absolute; top: -1px; left: 0;
+      background: var(--red);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px; letter-spacing: 3px; font-weight: 600;
+      color: var(--white); padding: 6px 16px;
+    }
+    .featured-text h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(36px,5vw,64px); font-weight: 800;
+      color: var(--white); text-transform: uppercase; line-height: 1; margin-bottom: 16px;
+    }
+    .featured-text h2 em { color: var(--red); font-style: normal; }
+    .featured-text p { font-size: 14px; color: var(--light-gray); line-height: 1.8; margin-bottom: 28px; }
+    .featured-img img { width: 100%; object-fit: contain; max-height: 300px; }
+    .featured-img-fallback { width: 100%; height: 260px; background: #1e1e1e; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.1); font-size: 80px; }
+    .btn-red { display: inline-block; padding: 14px 36px; background: var(--red); color: var(--white); font-family: 'Barlow Condensed', sans-serif; font-size: 14px; letter-spacing: 2px; font-weight: 600; text-transform: uppercase; text-decoration: none; border: none; cursor: pointer; transition: background 0.25s, transform 0.2s; }
+    .btn-red:hover { background: var(--red-dark); transform: translateY(-2px); }
+
+    /* NO RESULTS */
+    .no-results { text-align: center; padding: 80px 20px; display: none; }
+    .no-results i { font-size: 48px; color: rgba(0,0,0,0.1); margin-bottom: 20px; }
+    .no-results p { color: var(--gray); font-size: 16px; }
+
+    /* FOOTER */
+    footer { background: var(--black); color: var(--white); padding: clamp(40px,6vw,80px) clamp(16px,5vw,64px) 0; }
+    .footer-top-links { display: flex; flex-wrap: wrap; gap: 0; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 24px; margin-bottom: 48px; }
+    .footer-top-links a { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--light-gray); text-decoration: none; padding: 4px 20px; border-right: 1px solid rgba(255,255,255,0.15); transition: color 0.2s; }
+    .footer-top-links a:first-child { padding-left: 0; }
+    .footer-top-links a:last-child { border-right: none; }
+    .footer-top-links a:hover { color: var(--red); }
+    .footer-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap: 40px; margin-bottom: 48px; }
+    .footer-col h6 { font-family: 'Barlow Condensed', sans-serif; font-size: 14px; letter-spacing: 3px; font-weight: 700; text-transform: uppercase; color: var(--white); margin-bottom: 20px; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a { font-size: 13px; color: var(--light-gray); text-decoration: none; transition: color 0.2s; }
+    .footer-col ul li a:hover { color: var(--red); }
+    .footer-social { display: flex; gap: 16px; margin-bottom: 24px; }
+    .footer-social a { width: 36px; height: 36px; border: 1px solid rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; color: var(--light-gray); font-size: 14px; text-decoration: none; transition: all 0.2s; }
+    .footer-social a:hover { background: var(--red); border-color: var(--red); color: var(--white); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding: 24px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .footer-copy { font-size: 12px; color: var(--gray); }
+
+    /* ANIMATIONS */
+    .reveal { opacity:0; transform:translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    .card-hidden { display: none; }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .featured-banner { grid-template-columns: 1fr; gap: 32px; }
+      .product-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .product-grid { grid-template-columns: 1fr; }
+      .product-actions { flex-direction: column; }
+      .page-hero { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html">
+    <img src="img/main1.png" alt="Toyota" height="36" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+    <span class="nav-logo-fallback" style="display:none;">TOYOTA</span>
+  </a>
+  <div class="nav-links">
+    <div class="dropdown-wrap">
+      <button>Products <i class="fa-solid fa-chevron-down chevron"></i></button>
+      <ul class="dropdown-menu">
+        <li><a href="product.html">All Models</a></li>
+        <li><a href="product.html">SUVs & Crossovers</a></li>
+        <li><a href="product.html">Hybrid Vehicles</a></li>
+      </ul>
+    </div>
+    <a href="#">Virtual Showroom</a>
+    <a href="#">T-Care</a>
+    <a href="#">Used Cars</a>
+    <div class="dropdown-wrap">
+      <button>Toyota In India <i class="fa-solid fa-chevron-down chevron"></i></button>
+      <ul class="dropdown-menu">
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="#">Environment</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+  </div>
+  <button class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="index.html">Home</a>
+  <a href="product.html">Products</a>
+  <a href="#">Virtual Showroom</a>
+  <a href="#">T-Care</a>
+  <a href="#">Used Cars</a>
+  <a href="about.html">About Us</a>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div>
+    <h1>Discover The<br><em>Toyota Range</em></h1>
+  </div>
+  <p>From efficient city cars to legendary off-roaders — every Toyota is engineered for performance, reliability, and joy.</p>
+</section>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <button class="filter-btn active" data-filter="all">All Models</button>
+  <button class="filter-btn" data-filter="hatchback">Hatchback</button>
+  <button class="filter-btn" data-filter="suv">SUV & Crossover</button>
+  <button class="filter-btn" data-filter="mpv">MPV</button>
+  <button class="filter-btn" data-filter="sedan">Sedan</button>
+  <button class="filter-btn" data-filter="pickup">Pickup</button>
+  <button class="filter-btn" data-filter="luxury">Luxury</button>
+  <button class="filter-btn" data-filter="hybrid">Hybrid</button>
+</div>
+
+<!-- SEARCH & SORT -->
+<div class="search-section">
+  <div class="search-wrap">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <input class="search-input" type="text" id="searchInput" placeholder="Search models, e.g. Fortuner...">
+  </div>
+  <select class="sort-select" id="sortSelect">
+    <option value="default">Sort By: Default</option>
+    <option value="price-asc">Price: Low to High</option>
+    <option value="price-desc">Price: High to Low</option>
+    <option value="name">Name: A–Z</option>
+  </select>
+</div>
+
+<!-- FEATURED BANNER -->
+<div style="padding: 40px clamp(16px,5vw,64px) 0;" class="reveal">
+  <div class="featured-banner">
+    <div class="featured-text">
+      <h2>Fortuner<br><em>Legender</em></h2>
+      <p>Bold, powerful and commanding. The Fortuner Legender redefines what a premium SUV can be — with a twin-LED grille, sport-tuned suspension, and an aura that turns every road into a stage.</p>
+      <a href="#" class="btn-red">Explore Legender</a>
+    </div>
+    <div class="featured-img">
+      <img src="img/c88.png" alt="Fortuner Legender" onerror="this.parentNode.innerHTML='<div class=\'featured-img-fallback\'><i class=\'fa-solid fa-car\'></i></div>'">
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCT GRID -->
+<section class="products-section">
+  <div class="product-grid" id="productGrid">
+
+    <a class="product-card reveal" href="#" data-category="hatchback" data-price="690000" data-name="Glanza">
+      <div class="product-card-img">
+        <img src="img/c11.jpeg" alt="Glanza" onerror="this.style.opacity='0'">
+        <span class="product-badge">New</span>
+      </div>
+      <div class="product-card-body">
+        <h4>Glanza</h4>
+        <p class="product-type">Hatchback</p>
+        <p class="product-price">From <span>₹6.90 Lakh</span></p>
+        <div class="product-specs">
+          <span class="spec-item"><i class="fa-solid fa-gas-pump"></i> Petrol</span>
+          <span class="spec-item"><i class="fa-solid fa-gauge"></i> 89 bhp</span>
+          <span class="spec-item"><i class="fa-solid fa-leaf"></i> 22.3 kmpl</span>
+        </div>
+        <div class="product-actions">
+          <span class="btn-sm btn-sm-red">Book Now</span>
+          <span class="btn-sm btn-sm-outline">Test Drive</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="product-card reveal" href="#" data-category="suv" data-price="774000" data-name="Urban Cruiser Taisor">
+      <div class="product-card-img">
+        <img src="img/c2.jpeg" alt="Urban Cruiser Taisor" onerror="this.style.opacity='0'">
+        <span class="product-badge">Popular</span>
+      </div>
+      <div class="product-card-body">
+        <h4>Urban Cruiser Taisor</h4>
+        <p class="product-type">Compact SUV</p>
+        <p class="product-price">From <span>₹7.74 Lakh</span></p>
+        <div class="product-specs">
+          <span class="spec-item"><i class="fa-solid fa-gas-pump"></i> Petrol</span>
+          <span class="spec-item"><i class="fa-solid fa-gauge"></i> 99 bhp</span>
+          <span class="spec-item"><i class="fa-solid fa-leaf"></i> 21.7 kmpl</span>
+        </div>
+        <div class="product-actions">
+          <span class="btn-sm btn-sm-red">Book Now</span>
+          <span class="btn-sm btn-sm-outline">Test Drive</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="product-card reveal" href="#" data-category="mpv" data-price="1054000" data-name="Rumion">
+      <div class="product-card-img">
+        <img src="img/c33.png" alt="Rumion" onerror="this.style.opacity='0'">
+      </div>
+      <div class="product-card-body">
+        <h4>Rumion</h4>
+        <p class="product-type">MPV</p>
+        <p class="product-price">From <span>₹10.54 Lakh</span></p>
+        <div class="product-specs">
+          <span class="spec-item"><i class="fa-solid fa-gas-pump"></i> Petrol / CNG</span>
+          <span class="spec-item"><i class="fa-solid fa-gauge"></i> 101 bhp</span>
+          <span class="spec-item"><i class="fa-solid fa-users"></i> 7 Seater</span>
+        </div>
+        <div class="product-actions">
+          <span class="btn-sm btn-sm-red">Book Now</span>
+          <span class="btn-sm btn-sm-outline">Test Drive</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="product-card reveal" href="#" data-category="suv hybrid" data-price="1134000" data-name="Urban Cruiser Hyryder">
+      <div class="product-card-img">
+        <img src="img/c2.jpeg" alt="Urban Cruiser Hyryder" onerror="this.style.opacity='0'">
+        <span class="product-badge">Hybrid</span>
+      </div>
+      <div class="product-card-body">
+        <h4>Urban Cruiser Hyryder</h4>
+        <p class="product-type">SUV · Hybrid</p>
+        <p class="product-price">From <span>₹11.34 Lakh</span></p>
+        <div class="product-specs">
+          <span class="spec-item"><i class="fa-solid fa-bolt"></i> Strong Hybrid</span>
+          <span class="spec-item"><i class="fa-solid fa-leaf"></i> 27.97 kmpl</span>
+        </div>
+        <div class="product-actions">
+          <span class="btn-sm btn-sm-red">Book Now</span>
+          <span class="btn-sm btn-sm-outline">Test Drive</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="product-card reveal" href="#" data-category="mpv" data-price="1999000" data-name="Innova Crysta">
+      <div class="product-card-img">
+        <img src="img/c55.png" alt="Innova Crysta" onerror="this.style.opacity='0'">
+        <span class="product-badge">Bestseller</span>
+      </div>
+      <div class="product-card-body">
+        <h4>Innova Crysta</h4>
+        <p class="product-type">Premium MPV</p>
+        <p class="product-price">From <span>₹19.99 Lakh</span></p>
+        <div class="product-specs">
+          <span class="spec-item"><i class="fa-solid fa-gas-pump"></i> Diesel</span>
+          <span class="spec-item"><i class="fa-solid fa-gauge"></i> 148 bhp</span>
+          <span class="spec-item"><i class="fa-solid fa-users"></i> 7/8 Seater</span>
+        </div>
+        <div class="product-actions">
+          <span class="btn-sm btn-sm-red">Book Now</span>
+          <span class="btn-sm btn-sm-outline">Test Drive</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="product-card reveal" href="#" data-category="mpv hybrid" data-price="1909000" data-name="Innova HyCross">
+      <div class="product-card-img">
+        <img src="img/c7.jpeg" alt="Innova HyCross" onerror="this.style.opacity='0'">
+        <span class="product-badge">Hybrid</span>
+      </div>
+      <div class="product-card-body">
+        <h4>Innova HyCross</h4>
+        <p class="product-type">Premium MPV · Hybrid</p>
+        <p class="product-price">From <span>₹19.09 Lakh</span></p>
+        <div class="product-specs">
+          <span class="spec-item"><i class="fa-solid fa-bolt"></i> Strong Hybrid</span>
+          <span class="spec-item"><i class="fa-solid fa-leaf"></i> 21.1 kmpl</span>
+          <span class="spec-item"><i class="fa-solid fa-users"></i> 7/8 Seater</span>
+        </div>
+        <div class="product-actions">
+          <span class="btn-sm btn-sm-red">Book Now</span>
+          <span class="btn-sm btn-sm-outline">Test Drive</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="product-card reveal" href="#" data-category="pickup" data-price="3040000" data-name="Hilux">
+      <div class="product-card-img">
+        <img src="img/c6.jpeg" alt="Hilux" onerror="this.style.opacity='0'">
+      </div>
+      <div class="product-card-body">
+        <h4>Hilux</h4>
+        <p class="product-type">Lifestyle Pickup</p>
+        <p class="product-price">From <span>₹30.40 Lakh</span></p>
+        <div class="product-specs">
+          <span class="spec-item"><i class="fa-solid fa-gas-pump"></i> Diesel</span>
+          <span class="spec-item"><i class="fa-solid fa-gauge"></i> 204 bhp</span>
+          <span class="spec-item"><i class="fa-solid fa-mountain"></i> 4WD</span>
+        </div>
+        <div class="product-actions">
+          <span class="btn-sm btn-sm-red">Book Now</span>
+          <span class="btn-sm btn-sm-outline">Test Drive</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="product-card reveal" href="#" data-category="suv" data-price="3500000" data-name="Fortuner">
+      <div class="product-card-img">
+        <img src="img/c7.jpeg" alt="Fortuner" onerror="this.style.opacity='0'">
+        <span class="product-badge">Iconic</span>
+      </div>
+      <div class="product-card-body">
+        <h4>Fortuner</h4>
+        <p class="product-type">Premium SUV</p>
+        <p class="product-price">On Request</p>
+        <div class="product-specs">
+          <span class="spec-item"><i class="fa-solid fa-gas-pump"></i> Petrol / Diesel</span>
+          <span class="spec-item"><i class="fa-solid fa-gauge"></i> 201 bhp</span>
+          <span class="spec-item"><i class="fa-solid fa-mountain"></i> 4WD</span>
+        </div>
+        <div class="product-actions">
+          <span class="btn-sm btn-sm-red">Enquire</span>
+          <span class="btn-sm btn-sm-outline">Test Drive</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="product-card reveal" href="#" data-category="suv luxury" data-price="4411000" data-name="Fortuner Legender">
+      <div class="product-card-img">
+        <img src="img/c88.png" alt="Fortuner Legender" onerror="this.style.opacity='0'">
+        <span class="product-badge">Sport</span>
+      </div>
+      <div class="product-card-body">
+        <h4>Fortuner Legender</h4>
+        <p class="product-type">Premium SUV · Sport</p>
+        <p class="product-price">From <span>₹44.11 Lakh</span></p>
+        <div class="product-specs">
+          <span class="spec-item"><i class="fa-solid fa-gas-pump"></i> Petrol</span>
+          <span class="spec-item"><i class="fa-solid fa-gauge"></i> 201 bhp</span>
+          <span class="spec-item"><i class="fa-solid fa-mountain"></i> 4WD</span>
+        </div>
+        <div class="product-actions">
+          <span class="btn-sm btn-sm-red">Book Now</span>
+          <span class="btn-sm btn-sm-outline">Test Drive</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="product-card reveal" href="#" data-category="sedan hybrid" data-price="4850000" data-name="Camry">
+      <div class="product-card-img">
+        <img src="img/c9.jpeg" alt="Camry" onerror="this.style.opacity='0'">
+        <span class="product-badge">Hybrid</span>
+      </div>
+      <div class="product-card-body">
+        <h4>Camry</h4>
+        <p class="product-type">Executive Sedan · Hybrid</p>
+        <p class="product-price">From <span>₹48.50 Lakh</span></p>
+        <div class="product-specs">
+          <span class="spec-item"><i class="fa-solid fa-bolt"></i> Self-Charging Hybrid</span>
+          <span class="spec-item"><i class="fa-solid fa-leaf"></i> 19.95 kmpl</span>
+        </div>
+        <div class="product-actions">
+          <span class="btn-sm btn-sm-red">Book Now</span>
+          <span class="btn-sm btn-sm-outline">Test Drive</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="product-card reveal" href="#" data-category="mpv luxury" data-price="12230000" data-name="Vellfire">
+      <div class="product-card-img">
+        <img src="img/c100.png" alt="Vellfire" onerror="this.style.opacity='0'">
+        <span class="product-badge">Luxury</span>
+      </div>
+      <div class="product-card-body">
+        <h4>Vellfire</h4>
+        <p class="product-type">Ultra-Luxury MPV · Hybrid</p>
+        <p class="product-price">From <span>₹1.22 Crore</span></p>
+        <div class="product-specs">
+          <span class="spec-item"><i class="fa-solid fa-bolt"></i> Hybrid</span>
+          <span class="spec-item"><i class="fa-solid fa-star"></i> Executive Lounge</span>
+          <span class="spec-item"><i class="fa-solid fa-users"></i> 7 Seater</span>
+        </div>
+        <div class="product-actions">
+          <span class="btn-sm btn-sm-red">Enquire</span>
+          <span class="btn-sm btn-sm-outline">Brochure</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="product-card reveal" href="#" data-category="suv luxury" data-price="23000000" data-name="Land Cruiser 300">
+      <div class="product-card-img">
+        <img src="img/c2.jpeg" alt="Land Cruiser 300" onerror="this.style.opacity='0'">
+        <span class="product-badge">Flagship</span>
+      </div>
+      <div class="product-card-body">
+        <h4>Land Cruiser 300</h4>
+        <p class="product-type">Flagship SUV</p>
+        <p class="product-price">From <span>₹2.30 Crore</span></p>
+        <div class="product-specs">
+          <span class="spec-item"><i class="fa-solid fa-gas-pump"></i> Petrol / Diesel</span>
+          <span class="spec-item"><i class="fa-solid fa-gauge"></i> 415 bhp</span>
+          <span class="spec-item"><i class="fa-solid fa-mountain"></i> 4WD</span>
+        </div>
+        <div class="product-actions">
+          <span class="btn-sm btn-sm-red">Enquire</span>
+          <span class="btn-sm btn-sm-outline">Brochure</span>
+        </div>
+      </div>
+    </a>
+
+  </div>
+
+  <div class="no-results" id="noResults">
+    <i class="fa-solid fa-car-burst"></i>
+    <p>No models found matching your search.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top-links">
+    <a href="#">Contact</a>
+    <a href="#">Search</a>
+    <a href="#">Announcements</a>
+    <a href="#">Legal Notice</a>
+    <a href="#">Help</a>
+    <a href="#">Site Map</a>
+  </div>
+  <div class="footer-cols">
+    <div class="footer-col">
+      <h6>Top Sections</h6>
+      <ul>
+        <li><a href="#">Price List</a></li>
+        <li><a href="#">E-Book</a></li>
+        <li><a href="#">Test Drive</a></li>
+        <li><a href="#">Brochure</a></li>
+        <li><a href="#">Find A Dealer</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h6>Quick Links</h6>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="#">Feedback/Queries</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h6>Media</h6>
+      <ul>
+        <li><a href="#">Press Releases</a></li>
+        <li><a href="#">Customer Stories</a></li>
+        <li><a href="#">Awards</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h6>Follow Toyota</h6>
+      <div class="footer-social">
+        <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h6>Toyota</h6>
+      <p style="font-size:13px;color:var(--light-gray);line-height:1.7;">©2000–2025 Toyota Kirloskar Motors.<br>All Rights Reserved.</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">Toyota Kirloskar Motor Pvt. Ltd. — India</p>
+    <p class="footer-copy"><a href="#" style="color:var(--gray);text-decoration:none;">Privacy Policy</a> · <a href="#" style="color:var(--gray);text-decoration:none;">Terms of Use</a></p>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('mobileNav').classList.toggle('open');
+  });
+
+  // Filter
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.product-card');
+  let activeFilter = 'all';
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeFilter = btn.dataset.filter;
+      applyFilters();
+    });
+  });
+
+  // Search
+  document.getElementById('searchInput').addEventListener('input', applyFilters);
+
+  // Sort
+  document.getElementById('sortSelect').addEventListener('change', applyFilters);
+
+  function applyFilters() {
+    const query = document.getElementById('searchInput').value.toLowerCase();
+    const sort = document.getElementById('sortSelect').value;
+    let visible = [];
+
+    cards.forEach(card => {
+      const cat = card.dataset.category || '';
+      const name = card.dataset.name.toLowerCase();
+      const matchFilter = activeFilter === 'all' || cat.includes(activeFilter);
+      const matchSearch = name.includes(query);
+      const show = matchFilter && matchSearch;
+      card.style.display = show ? '' : 'none';
+      if (show) visible.push(card);
+    });
+
+    // Sort
+    const grid = document.getElementById('productGrid');
+    if (sort === 'price-asc') {
+      visible.sort((a,b) => +a.dataset.price - +b.dataset.price);
+    } else if (sort === 'price-desc') {
+      visible.sort((a,b) => +b.dataset.price - +a.dataset.price);
+    } else if (sort === 'name') {
+      visible.sort((a,b) => a.dataset.name.localeCompare(b.dataset.name));
+    }
+    visible.forEach(card => grid.appendChild(card));
+
+    document.getElementById('noResults').style.display = visible.length === 0 ? 'block' : 'none';
+  }
+
+  // Reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(e => e.forEach(en => { if (en.isIntersecting) { en.target.classList.add('visible'); observer.unobserve(en.target); } }), { threshold: 0.08 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>

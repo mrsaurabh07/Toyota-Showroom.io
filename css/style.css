@@ -1,0 +1,29 @@
+body{
+    overflow-x: hidden;
+}
+.dropdown:hover .dropdown-menu{
+    display: block !important;
+}
+.csk img:hover{
+    transform: scale(1.2);
+}
+.rcb{
+    display: flex;
+}
+.rcb li a{
+    text-decoration: none;
+}
+.rcb li a{
+    color: white;
+    font-weight: bold;
+}
+.kkr li{
+    color: white;
+    font-weight: bold;
+}
+.srh a:hover{
+background-color: red;
+}
+.gt i:hover{
+    transform: rotate(10deg) !important;
+}
